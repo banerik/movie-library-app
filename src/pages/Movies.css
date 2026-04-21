@@ -1,0 +1,157 @@
+.home-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  line-height: 1.6;
+  color: white;
+}
+
+.home-container h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  color: #e50914;
+}
+
+.home-container p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.home {
+  padding: 2rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-form {
+  display: flex;
+  flex: 1; /* Allows the search bar to stretch nicely */
+  max-width: 600px;
+  gap: 1rem;
+  margin: 0; /* Removed the auto margin that was pushing elements away */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #333;
+  color: white;
+  font-size: 1rem;
+}
+
+.search-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #666;
+}
+
+.search-button:hover {
+  background-color: #f40612;
+}
+
+@media (max-width: 639px) {
+  .home {
+    padding: 1rem 0;
+  }
+
+  .search-form {
+    margin-bottom: 1rem;
+  }
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filtering-header {
+  display: flex;
+  justify-content: center; /* Centers the fields horizontally */
+  align-items: center; /* Aligns them vertically */
+  gap: 1rem; /* Controls the exact space between the search bar and the button */
+  max-width: 800px; /* Matches your home-container width */
+  margin: 0 auto 2rem; /* Centers the header itself and adds space below */
+  padding: 0 1rem;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  margin: 0; /* Removed the bottom margin so it aligns perfectly with the search form */
+  gap: 1rem;
+}
+
+.date-filter {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-filter input {
+  font-weight: 600;
+  padding: 0.65rem;
+  border-radius: 4px;
+  border: 1px solid #535bf2;
+  background-color: #646cff;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.date-filter input:hover {
+  background-color: #535bf2;
+}
+
+.favorite-toggle-btn {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #646cff;
+  border: 1px solid #535bf2;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.favorite-toggle-btn:hover {
+  background-color: #535bf2;
+}
+
+.favorite-toggle-btn.active {
+  background-color: #ff000d;
+  border: 1px solid #ba1018;
+}
+
+.favorite-toggle-btn.active:hover {
+  background-color: #ba1018;
+}
+
+.upcoming-toggle-btn {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #646cff;
+  border: 1px solid #535bf2;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.upcoming-toggle-btn:hover {
+  background-color: #535bf2;
+}
+
+.upcoming-toggle-btn.active {
+  background-color: #ff000d;
+  border: 1px solid #ba1018;
+}
+
+.upcoming-toggle-btn.active:hover {
+  background-color: #ba1018;
+}
