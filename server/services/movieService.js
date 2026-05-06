@@ -4,7 +4,7 @@ import { transformMovie } from "../utils/movieUtils.js";
 export const getAllMovies = async () => {
   const { data, error } = await supabase
     .from("movies")
-    .select("id, title, release_date, overview, is_favorite")
+    .select("id, title, release_date, overview, is_favorite, genre")
     .order("is_favorite", { ascending: false })
     .order("id", { ascending: false });
 
@@ -16,7 +16,7 @@ export const getUpcomingMovies = async () => {
   const today = new Date().toISOString().split("T")[0];
   const { data, error } = await supabase
     .from("movies")
-    .select("id, title, release_date")
+    .select("id, title, release_date, is_favorite, genre")
     .gte("release_date", today)
     .order("release_date", { ascending: true });
 
@@ -27,7 +27,7 @@ export const getUpcomingMovies = async () => {
 export const getMovieById = async (id) => {
   const { data, error } = await supabase
     .from("movies")
-    .select("id, title, release_date, overview, is_favorite")
+    .select("id, title, release_date, overview, is_favorite, genre")
     .eq("id", id)
     .single();
 
@@ -39,7 +39,7 @@ export const createMovie = async (movieData) => {
   const { data, error } = await supabase
     .from("movies")
     .insert([movieData])
-    .select("id, title, release_date, overview, is_favorite")
+    .select("id, title, release_date, overview, is_favorite, genre")
     .single();
 
   if (error) throw error;
@@ -51,7 +51,7 @@ export const updateMovie = async (id, movieData) => {
     .from("movies")
     .update(movieData)
     .eq("id", id)
-    .select("id, title, release_date, overview, is_favorite")
+    .select("id, title, release_date, overview, is_favorite, genre")
     .single();
 
   if (error) throw error;
@@ -63,7 +63,7 @@ export const deleteMovie = async (id) => {
     .from("movies")
     .delete()
     .eq("id", id)
-    .select("id, title, release_date, overview, is_favorite")
+    .select("id, title, release_date, overview, is_favorite, genre")
     .single();
 
   if (error) throw error;

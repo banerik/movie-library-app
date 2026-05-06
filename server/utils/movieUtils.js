@@ -58,5 +58,6 @@ export const transformMovie = (movie) => {
     formatted_release_date: formatDate(movie.release_date),
     overview: movie.overview,
     is_favorite: !!movie.is_favorite,
+    genre: movie.genre,
   };
 };

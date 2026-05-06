@@ -22,6 +22,7 @@ export const createMovie = async (movie: {
   title: string;
   release_date: string;
   overview?: string;
+  genre: string;
 }) => {
   const response = await fetch("/api/movies", {
     method: "POST",

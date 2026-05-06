@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getMovieById, updateMovie, deleteMovie } from "../services/movieApi";
-import type { Movie } from "../types";
+import type { Movie, Genre } from "../types";
 import { useMovieContext } from "../context/MovieContext";
 import { sortMovies } from "../utils/movieUtils";
 import { useAuth } from "../context/AuthContext";
@@ -21,6 +21,7 @@ export const useMovieInfoController = () => {
   const [editTitle, setEditTitle] = useState("");
   const [editReleaseDate, setEditReleaseDate] = useState("");
   const [editOverview, setEditOverview] = useState("");
+  const [editGenre, setEditGenre] = useState<Genre | "">("");
 
   const isAdmin = user?.user_type === "admin";
 
@@ -40,6 +41,7 @@ export const useMovieInfoController = () => {
       setEditTitle(foundMovie.title);
       setEditReleaseDate(foundMovie.release_date);
       setEditOverview(foundMovie.overview || "");
+      setEditGenre(foundMovie.genre);
       setError(null);
       setLoading(false);
     } else {
@@ -51,6 +53,7 @@ export const useMovieInfoController = () => {
           setEditTitle(freshMovie.title);
           setEditReleaseDate(freshMovie.release_date);
           setEditOverview(freshMovie.overview || "");
+          setEditGenre(freshMovie.genre);
           setError(null);
         } catch (err) {
           setError("Movie not found");
@@ -64,13 +67,14 @@ export const useMovieInfoController = () => {
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!id || !movie) return;
+    if (!id || !movie || !editGenre) return;
     setIsSaving(true);
     try {
       const updatedMovie = await updateMovie(Number(id), {
         title: editTitle,
         release_date: editReleaseDate,
         overview: editOverview,
+        genre: editGenre,
       });
       setMovie(updatedMovie);
       setIsEditing(false);
@@ -109,6 +113,7 @@ export const useMovieInfoController = () => {
       setEditTitle(updatedData.title);
       setEditReleaseDate(updatedData.release_date);
       setEditOverview(updatedData.overview || "");
+      setEditGenre(updatedData.genre);
       setMovies((prev) =>
         sortMovies(prev.map((m) => (m.id === Number(id) ? updatedData : m))),
       );
@@ -138,6 +143,8 @@ export const useMovieInfoController = () => {
     setEditReleaseDate,
     editOverview,
     setEditOverview,
+    editGenre,
+    setEditGenre,
     isAdmin,
     handleUpdate,
     handleDelete,

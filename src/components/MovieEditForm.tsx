@@ -1,5 +1,6 @@
 import React from "react";
 import MovieForm from "./MovieForm";
+import type { Genre } from "../types";
 
 interface MovieEditFormProps {
   editTitle: string;
@@ -8,6 +9,8 @@ interface MovieEditFormProps {
   setEditReleaseDate: (value: string) => void;
   editOverview: string;
   setEditOverview: (value: string) => void;
+  editGenre: Genre;
+  setEditGenre: (value: Genre) => void;
   handleUpdate: (e: React.FormEvent) => void;
   setIsEditing: (value: boolean) => void;
   isSaving: boolean;
@@ -20,6 +23,8 @@ const MovieEditForm: React.FC<MovieEditFormProps> = ({
   setEditReleaseDate,
   editOverview,
   setEditOverview,
+  editGenre,
+  setEditGenre,
   handleUpdate,
   setIsEditing,
   isSaving,
@@ -34,10 +39,13 @@ const MovieEditForm: React.FC<MovieEditFormProps> = ({
         setReleaseDate={setEditReleaseDate}
         overview={editOverview}
         setOverview={setEditOverview}
+        genre={editGenre}
+        setGenre={setEditGenre}
         onSubmit={handleUpdate}
         loading={isSaving}
         submitButtonText="Save Changes"
       />
+
       <button
         type="button"
         onClick={() => setIsEditing(false)}

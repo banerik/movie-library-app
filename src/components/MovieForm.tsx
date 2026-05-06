@@ -1,4 +1,6 @@
 import React from "react";
+import type { Genre } from "../types";
+import GenreDropdownButton from "./GenreDropdownButton";
 
 interface MovieFormProps {
   title: string;
@@ -7,6 +9,8 @@ interface MovieFormProps {
   setReleaseDate: (value: string) => void;
   overview: string;
   setOverview: (value: string) => void;
+  genre: Genre;
+  setGenre: (value: Genre) => void;
   onSubmit: (e: React.FormEvent) => void;
   loading: boolean;
   submitButtonText: string;
@@ -19,6 +23,8 @@ const MovieForm: React.FC<MovieFormProps> = ({
   setReleaseDate,
   overview,
   setOverview,
+  genre,
+  setGenre,
   onSubmit,
   loading,
   submitButtonText,
@@ -45,6 +51,15 @@ const MovieForm: React.FC<MovieFormProps> = ({
           onChange={(e) => setReleaseDate(e.target.value)}
           required
         />
+      </div>
+      <div>
+        <label htmlFor="genre">Genre</label>
+        <div className="genre-button">
+          <GenreDropdownButton
+            label={genre || "Select Genre"}
+            onGenreSelect={(g) => setGenre(g as Genre)}
+          />
+        </div>
       </div>
       <div>
         <label htmlFor="overview">Overview</label>

@@ -11,6 +11,8 @@ const Movies = () => {
     showFavoritesOnly,
     showUpcomingOnly,
     releaseDateFilter,
+    selectedGenre,
+    baseMovies,
     filteredMovies,
     isLoading,
     error,
@@ -19,6 +21,7 @@ const Movies = () => {
     onToggleUpcoming,
     handleUpcomingToggle,
     handleReleaseDateFilter,
+    handleGenreSelect,
   } = useMoviesController();
 
   return (
@@ -32,6 +35,9 @@ const Movies = () => {
           onUpcomingToggle={handleUpcomingToggle}
           releaseDateFilter={releaseDateFilter}
           onReleaseDateFilterChange={handleReleaseDateFilter}
+          selectedGenre={selectedGenre}
+          onGenreSelect={handleGenreSelect}
+          movies={baseMovies}
         />
       </div>
 

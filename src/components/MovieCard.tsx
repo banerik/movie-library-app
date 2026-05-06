@@ -57,7 +57,11 @@ function MovieCard({ movie: initialMovie, onToggleFavorite }: MovieCardProps) {
         </div>
         <div className="movie-info">
           <h3>{movie.title}</h3>
-          <p>{movie.release_date?.split("-")[0]}</p>
+
+          <p>
+            <h5>{movie.genre}</h5>
+            {movie.release_date?.split("-")[0]}
+          </p>
         </div>
       </Link>
     </div>

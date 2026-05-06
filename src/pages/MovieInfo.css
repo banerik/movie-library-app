@@ -211,3 +211,13 @@
     font-size: 2rem;
   }
 }
+
+.create-form .dropdown-toggle {
+  background-color: #444;
+  color: #ffffff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 100%;
+  text-align: left;
+  border-radius: 4px;
+}

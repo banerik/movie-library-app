@@ -10,6 +10,8 @@ const MovieCreate = () => {
     setReleaseDate,
     overview,
     setOverview,
+    genre,
+    setGenre,
     error,
     success,
     loading,
@@ -39,6 +41,8 @@ const MovieCreate = () => {
           setReleaseDate={setReleaseDate}
           overview={overview}
           setOverview={setOverview}
+          genre={genre}
+          setGenre={setGenre}
           onSubmit={handleSubmit}
           loading={loading}
           submitButtonText="Create Movie"

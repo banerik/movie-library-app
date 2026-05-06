@@ -19,6 +19,8 @@ const MovieInfo = () => {
     setEditReleaseDate,
     editOverview,
     setEditOverview,
+    editGenre,
+    setEditGenre,
     isAdmin,
     handleUpdate,
     handleDelete,
@@ -51,6 +53,8 @@ const MovieInfo = () => {
               setEditReleaseDate={setEditReleaseDate}
               editOverview={editOverview}
               setEditOverview={setEditOverview}
+              editGenre={editGenre}
+              setEditGenre={setEditGenre}
               handleUpdate={handleUpdate}
               setIsEditing={stopEditing}
               isSaving={isSaving}
